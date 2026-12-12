@@ -1,0 +1,29 @@
+name: Build Elite car list
+
+on:
+  schedule:
+    - cron: "17 11 * * *"   # every day, about 5:17am Chicago time (6:17 in summer)
+  workflow_dispatch:         # lets us run it by hand from the Actions tab
+
+permissions:
+  contents: write
+
+concurrency:
+  group: car-list
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the car list from elitecaroutlet.com
+        run: python3 -I build_feed.py
+      - name: Save the new list
+        run: |
+          git config user.name "elite-car-list-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add elite-vehicles.csv status.json
+          git commit -m "Daily car list $(date -u +%F)" || echo "No changes today"
+          git push
