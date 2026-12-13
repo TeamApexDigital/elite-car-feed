@@ -3,6 +3,7 @@ name: Build Elite car list
 on:
   schedule:
     - cron: "17 11 * * *"   # every day, about 5:17am Chicago time (6:17 in summer)
+    - cron: "41 17 * * *"   # backup run about 11:41am Chicago time, in case GitHub skips the early one
   workflow_dispatch:         # lets us run it by hand from the Actions tab
 
 permissions:
