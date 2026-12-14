@@ -2,8 +2,9 @@ name: Build Elite car list
 
 on:
   schedule:
-    - cron: "17 11 * * *"   # every day, about 5:17am Chicago time (6:17 in summer)
-    - cron: "41 17 * * *"   # backup run about 11:41am Chicago time, in case GitHub skips the early one
+    # Every 4 hours (Chicago winter time: 1am, 5am, 9am, 1pm, 5pm, 9pm; one hour later in summer).
+    # GitHub's free timer often runs late or skips a run, so several runs a day keep the list fresh.
+    - cron: "17 3,7,11,15,19,23 * * *"
   workflow_dispatch:         # lets us run it by hand from the Actions tab
 
 permissions:
@@ -18,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Build the car list from elitecaroutlet.com
         run: python3 -I build_feed.py
       - name: Save the new list
