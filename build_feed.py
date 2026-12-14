@@ -9,6 +9,7 @@ vehicle_id = Dealer Car Search's car ID (the number in /vdp/<id>/ and in the pag
 init_utag_data.product_id). The website tracking code must send the same number.
 """
 import csv, html, json, re, sys, time, urllib.parse, urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 
 SITE = "https://elitecaroutlet.com"
@@ -29,6 +30,30 @@ DEALER = {
     "longitude": "-87.965109",
 }
 MAX_IMAGES = 20
+
+# Elite's listings mix a stock "Getting Approved is Easy / Bad Credit? No Credit? No Problem."
+# picture in with the car photos. Credit wording in an ad falls under Meta's "Financial products
+# and services" special ad category, so that picture must never reach the Facebook car list.
+# Every copy is the identical file (1070x511 JPEG, 62,623 bytes, SHA-1 0b45dc3a0bcf9631...),
+# so a cheap size check (HEAD request, no download) finds it. status.json counts how many were
+# removed; if that drops to 0 while cars still have it, the store changed the picture.
+FINANCE_GRAPHIC_BYTES = {62623}
+
+def head_size(url):
+    try:
+        req = urllib.request.Request(url, method="HEAD", headers={"User-Agent": UA})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            return int(r.headers.get("Content-Length") or -1)
+    except Exception:
+        return -1
+
+def drop_finance_graphics(photos):
+    """Returns (photos without the financing picture, how many were removed)."""
+    check = photos[:MAX_IMAGES + 5]
+    with ThreadPoolExecutor(max_workers=6) as ex:
+        sizes = list(ex.map(head_size, check))
+    keep = [p for p, n in zip(check, sizes) if n not in FINANCE_GRAPHIC_BYTES]
+    return keep, len(check) - len(keep)
 
 def fetch(url, data=None, tries=3):
     for n in range(tries):
@@ -150,11 +175,15 @@ def main():
     urls = car_urls()
     print(f"Car pages in sitemap: {len(urls)}")
     cars, skipped = [], []
+    finance_removed = 0
     for n, url in enumerate(urls, 1):
         try:
             car = parse_car(url, fetch(url))
         except Exception as e:
             skipped.append((url, f"page error: {e}")); continue
+        if car["photos"]:
+            car["photos"], dropped = drop_finance_graphics(car["photos"])
+            finance_removed += dropped
         reason = None
         if not car["photos"]: reason = "no photos"
         elif not car["price"] or float(car["price"] or 0) <= 0: reason = "no price"
@@ -163,7 +192,7 @@ def main():
             skipped.append((url, reason)); continue
         cars.append(car)
         time.sleep(0.4)  # be gentle with the website
-    print(f"Cars usable: {len(cars)} · skipped: {len(skipped)}")
+    print(f"Cars usable: {len(cars)} · skipped: {len(skipped)} · financing pictures removed: {finance_removed}")
     # Safety net: if the website looked broken, stop before touching the files,
     # so yesterday's good list stays online.
     if len(cars) < 10:
@@ -202,6 +231,7 @@ def main():
     status = {
         "built_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M"),
         "car_pages_on_website": len(urls), "cars_in_feed": len(cars),
+        "finance_graphics_removed": finance_removed,
         "skipped": [{"url": u, "reason": why} for u, why in skipped],
     }
     with open(OUT_STATUS, "w", encoding="utf-8") as f:
