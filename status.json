@@ -1,11 +1,15 @@
 {
-  "built_at_utc": "2026-12-14 16:12",
-  "car_pages_on_website": 128,
-  "cars_in_feed": 111,
-  "finance_graphics_removed": 103,
+  "built_at_utc": "2026-12-14 19:12",
+  "car_pages_on_website": 129,
+  "cars_in_feed": 110,
+  "finance_graphics_removed": 102,
   "skipped": [
     {
       "url": "https://elitecaroutlet.com/vdp/24562503/Used-2016-BMW-X5-for-sale-in-Elmhurst-IL",
+      "reason": "no photos"
+    },
+    {
+      "url": "https://elitecaroutlet.com/vdp/24587956/Used-2014-Honda-CRV-for-sale-in-Elmhurst-IL",
       "reason": "no photos"
     },
     {
@@ -70,6 +74,10 @@
     },
     {
       "url": "https://elitecaroutlet.com/vdp/24577172/Used-1997-Mercury-Grand-Marquis-for-sale-in-Elmhurst-IL",
+      "reason": "no photos"
+    },
+    {
+      "url": "https://elitecaroutlet.com/vdp/24588190/Used-2007-Honda-Civic-for-sale-in-Elmhurst-IL",
       "reason": "no photos"
     }
   ]
