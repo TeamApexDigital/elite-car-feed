@@ -1,19 +1,11 @@
 {
-  "built_at_utc": "2026-12-19 03:12",
+  "built_at_utc": "2026-12-19 07:12",
   "car_pages_on_website": 125,
-  "cars_in_feed": 105,
-  "finance_graphics_removed": 97,
+  "cars_in_feed": 111,
+  "finance_graphics_removed": 104,
   "skipped": [
     {
       "url": "https://elitecaroutlet.com/vdp/24599495/Used-2019-Toyota-Camry-Hybrid-for-sale-in-Elmhurst-IL",
-      "reason": "no photos"
-    },
-    {
-      "url": "https://elitecaroutlet.com/vdp/24565148/Used-2013-Honda-CRV-for-sale-in-Elmhurst-IL",
-      "reason": "no photos"
-    },
-    {
-      "url": "https://elitecaroutlet.com/vdp/24544484/Used-2014-Honda-Odyssey-for-sale-in-Elmhurst-IL",
       "reason": "no photos"
     },
     {
@@ -22,10 +14,6 @@
     },
     {
       "url": "https://elitecaroutlet.com/vdp/24555391/Used-2015-Nissan-Rogue-for-sale-in-Elmhurst-IL",
-      "reason": "no photos"
-    },
-    {
-      "url": "https://elitecaroutlet.com/vdp/24591121/Used-2018-Nissan-Rogue-for-sale-in-Elmhurst-IL",
       "reason": "no photos"
     },
     {
@@ -46,14 +34,6 @@
     },
     {
       "url": "https://elitecaroutlet.com/vdp/24585529/Used-2017-Nissan-Juke-for-sale-in-Elmhurst-IL",
-      "reason": "no photos"
-    },
-    {
-      "url": "https://elitecaroutlet.com/vdp/24591130/Used-2010-Honda-Fit-for-sale-in-Elmhurst-IL",
-      "reason": "no photos"
-    },
-    {
-      "url": "https://elitecaroutlet.com/vdp/24568396/Used-2013-Dodge-Dart-for-sale-in-Elmhurst-IL",
       "reason": "no photos"
     },
     {
@@ -78,10 +58,6 @@
     },
     {
       "url": "https://elitecaroutlet.com/vdp/24599428/Used-2012-Ford-Fusion-for-sale-in-Elmhurst-IL",
-      "reason": "no photos"
-    },
-    {
-      "url": "https://elitecaroutlet.com/vdp/24577172/Used-1997-Mercury-Grand-Marquis-for-sale-in-Elmhurst-IL",
       "reason": "no photos"
     }
   ]
