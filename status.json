@@ -1,11 +1,19 @@
 {
-  "built_at_utc": "2026-12-23 15:11",
-  "car_pages_on_website": 122,
+  "built_at_utc": "2026-12-23 19:12",
+  "car_pages_on_website": 124,
   "cars_in_feed": 110,
   "finance_graphics_removed": 103,
   "skipped": [
     {
+      "url": "https://elitecaroutlet.com/vdp/24616000/Used-2017-Honda-Civic-for-sale-in-Elmhurst-IL",
+      "reason": "no photos"
+    },
+    {
       "url": "https://elitecaroutlet.com/vdp/24599495/Used-2019-Toyota-Camry-Hybrid-for-sale-in-Elmhurst-IL",
+      "reason": "no photos"
+    },
+    {
+      "url": "https://elitecaroutlet.com/vdp/24615985/Used-2016-Infiniti-QX60-for-sale-in-Elmhurst-IL",
       "reason": "no photos"
     },
     {
