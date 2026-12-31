@@ -1,8 +1,8 @@
 {
-  "built_at_utc": "2026-12-31 19:12",
-  "car_pages_on_website": 125,
-  "cars_in_feed": 110,
-  "finance_graphics_removed": 103,
+  "built_at_utc": "2026-12-31 23:13",
+  "car_pages_on_website": 127,
+  "cars_in_feed": 109,
+  "finance_graphics_removed": 102,
   "skipped": [
     {
       "url": "https://elitecaroutlet.com/vdp/24630354/Used-2020-GMC-Canyon-for-sale-in-Elmhurst-IL",
@@ -14,6 +14,10 @@
     },
     {
       "url": "https://elitecaroutlet.com/vdp/24628880/Used-2016-Honda-Accord-for-sale-in-Elmhurst-IL",
+      "reason": "no photos"
+    },
+    {
+      "url": "https://elitecaroutlet.com/vdp/24632850/Used-2017-Dodge-Durango-for-sale-in-Elmhurst-IL",
       "reason": "no photos"
     },
     {
@@ -57,11 +61,19 @@
       "reason": "no photos"
     },
     {
+      "url": "https://elitecaroutlet.com/vdp/24632836/Used-2013-Mazda-MAZDA5-for-sale-in-Elmhurst-IL",
+      "reason": "no photos"
+    },
+    {
       "url": "https://elitecaroutlet.com/vdp/24570120/Used-2014-Ford-Escape-for-sale-in-Elmhurst-IL",
       "reason": "no photos"
     },
     {
       "url": "https://elitecaroutlet.com/vdp/24599428/Used-2012-Ford-Fusion-for-sale-in-Elmhurst-IL",
+      "reason": "no photos"
+    },
+    {
+      "url": "https://elitecaroutlet.com/vdp/24633197/Used-2004-Volkswagen-Golf-for-sale-in-Elmhurst-IL",
       "reason": "no photos"
     }
   ]
